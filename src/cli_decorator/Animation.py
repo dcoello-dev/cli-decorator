@@ -19,6 +19,7 @@ class Animation(threading.Thread):
         self.t_start_ = None
         self.t_end_ = None
         self.disable_ = disable
+        self.daemon = True
 
     def update(self, msg):
         self.ongoing_msg_ = msg
@@ -45,9 +46,9 @@ class Animation(threading.Thread):
             self.logger_.error(
                 f'[{self.t_end_ - self.t_start_}] {self.end_message_failure_}')
 
-    def through(self, msg):
+    def through(self, msg, level='info'):
         sys.stdout.write(f'\r\033[K')
-        self.logger_.info(f'{msg}')
+        eval(f"self.logger_.{level}({msg})")
         sys.stdout.flush()
 
     def end(self, ok=True):
