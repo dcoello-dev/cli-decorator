@@ -46,10 +46,22 @@ class Animation(threading.Thread):
             self.logger_.error(
                 f'[{self.t_end_ - self.t_start_}] {self.end_message_failure_}')
 
-    def through(self, msg, level='info'):
+    def through(self, msg, sink):
         sys.stdout.write(f'\r\033[K')
-        eval(f"self.logger_.{level}({msg})")
+        sink(msg)
         sys.stdout.flush()
+
+    def info(self, msg):
+        self.through(msg, logging.info)
+
+    def error(self, msg):
+        self.through(msg, logging.error)
+
+    def warn(self, msg):
+        self.through(msg, logging.warning)
+
+    def debug(self, msg):
+        self.through(msg, logging.debug)
 
     def end(self, ok=True):
         self.end_ = True
